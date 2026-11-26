@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ofisportal · Mali veri teyidi</title>
+<style>
+:root{font:16px/1.5 Arial,sans-serif;color:#172534;background:#edf1f4}
+*{box-sizing:border-box} body{margin:0} header{background:#182936;color:#fff;padding:16px 6%;display:flex;justify-content:space-between;gap:12px;border-top:5px solid #c82935}
+main{max-width:1050px;margin:30px auto;padding:0 18px}h1{margin:4px 0 12px;font-size:32px}h2{margin:0 0 6px;font-size:23px}p{margin:0 0 14px}.muted,small{color:#485d6d}
+.card{background:white;border:1px solid #d6dee5;border-radius:12px;margin:14px 0;padding:22px}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}.meta b{display:block}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+button{font:inherit;padding:9px 13px;border-radius:7px;border:1px solid #c8d3db;background:white;color:#253b4c;cursor:pointer}button[aria-selected=true],button.primary{background:#223c4e;color:white;border-color:#223c4e}button:focus-visible{outline:3px solid #bc2937;outline-offset:2px}
+.badge{display:inline-block;background:#edf2f7;color:#254359;padding:3px 9px;border-radius:5px;font-size:.85rem;white-space:nowrap}.warn{background:#fff1d3;color:#684a08}.ok{background:#e3f3ec;color:#20593d}.note{background:#f1f6fa;border-left:4px solid #52758c;padding:12px;margin:14px 0}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:10px;border-bottom:1px solid #dce4eb;vertical-align:top}th{background:#f4f7f9;font-size:.9rem}td.num{white-space:nowrap;text-align:right}label{display:block;margin:14px 0}dialog{width:min(90vw,820px);max-height:85vh;border:1px solid #ccd6df;border-radius:12px;padding:24px;color:inherit}dialog::backdrop{background:#15212ab0}
+</style>
+<header><strong>Ofisportal</strong><span>Toplantı prototipi · Temsili veriler</span></header>
+<main>
+<small>Kredi yönetimi / Mali belge talepleri</small>
+<h1>Mali belge ve veri teyidi</h1>
+<div class="card meta">
+<div><small>Talep</small><b>MT-2026-041</b></div>
+<div><small>Bayi</small><b>Örnek Akaryakıt A.Ş.</b></div>
+<div><small>VKN (maskeli)</small><b>••••••1234</b></div>
+<div><small>Talep kapsamı</small><b>2025 yıllık · 30.09.2026 ara dönem</b></div>
+</div>
+<div class="tabs" role="tablist" aria-label="Rol görünümleri">
+<button id="tab-bayi" role="tab" aria-controls="bayi" aria-selected="true">Bayi</button>
+<button id="tab-musavir" role="tab" aria-controls="musavir" aria-selected="false" tabindex="-1">Mali müşavir</button>
+<button id="tab-finans" role="tab" aria-controls="finans" aria-selected="false" tabindex="-1">PO Finans</button>
+</div>
+<section class="card" id="bayi" role="tabpanel" aria-labelledby="tab-bayi">
+<h2>Belgeler ve mali müşavir</h2>
+<p class="muted">Her belgeyi ilgili döneme yükle ve teyit talebi için mali müşavirini bildir.</p>
+<div class="scroll"><table><thead><tr><th>Belge</th><th>Dönem</th><th>Örnek durum</th></tr></thead><tbody>
+<tr><td>Onaylı kurumlar vergisi beyannamesi ve mali tablo ekleri · PDF</td><td>2025 hesap dönemi</td><td><span class="badge ok">Yüklendi</span></td></tr>
+<tr><td>Tahakkuk fişi · PDF</td><td>2025 hesap dönemi</td><td><span class="badge ok">Yüklendi</span></td></tr>
+<tr><td>Onaylı geçici vergi beyannamesi · PDF</td><td>2026, 3. geçici vergi dönemi</td><td><span class="badge ok">Yüklendi</span></td></tr>
+<tr><td>PO bilanço şablonu · Excel</td><td>30.09.2026</td><td><span class="badge ok">Yüklendi</span></td></tr>
+</tbody></table></div>
+<div class="note"><b>Mali müşavir bildirimi</b><br>Ad soyad, oda, sicil numarası ve iletişim adresi alınır. PO, meslek mensubunu ve bayi yetkisini doğruladıktan sonra daveti gönderir.</div>
+<p><span class="badge warn">Mali müşavir teyidi bekleniyor</span></p>
+</section>
+<section class="card" id="musavir" role="tabpanel" aria-labelledby="tab-musavir" hidden>
+<h2>Mali veri teyit formu</h2>
+<p>Temsili meslek mensubu · SMMM · Sicil ••••</p>
+<div class="note"><b>Kaynak A</b> · 2025 son onaylı kurumlar vergisi beyannamesinin bilanço eki · Örnek referans A-01<br><b>Kaynak B</b> · 30.09.2026 kapanış mizanı ve ilgili düzeltmeler · Örnek referans B-02</div>
+<div id="amounts" class="scroll"><table><thead><tr><th>Dönem</th><th>Kalem</th><th>Yüklenen değer</th><th>Kaynakta görülen</th><th>Sonuç</th></tr></thead><tbody>
+<tr><td>2025 yıllık</td><td>Dönen varlıklar · A</td><td class="num">12.000.000 TL</td><td class="num">12.000.000 TL</td><td><span class="badge ok">Eşleşti</span></td></tr>
+<tr><td>30.09.2026</td><td>Stoklar · B</td><td class="num">4.200.000 TL</td><td class="num">4.000.000 TL</td><td><span class="badge warn">Fark var</span></td></tr>
+</tbody></table></div>
+<p class="note"><b>Stok farkı açıklaması</b> · Bilançoya 200.000 TL fazla aktarılmış. Düzeltilmiş bilanço istenecek.</p>
+<p>“Formda yer alan kalemleri belirtilen kaynaklarla karşılaştırdım. Eşleşmeleri ve farkları satır bazında kaydettim.”</p>
+<button class="primary" id="preview">İmzalanacak formu önizle</button>
+<p><small>Canlı akışta mali müşavir bu formu e-imzalar ve doğrudan PO’ya gönderir.</small></p>
+</section>
+<section class="card" id="finans" role="tabpanel" aria-labelledby="tab-finans" hidden>
+<h2>Finans incelemesi</h2>
+<p class="muted">Teyit gönderildikten sonraki örnek görünüm.</p>
+<div class="scroll"><table><thead><tr><th>Kontrol</th><th>Sonuç</th><th>İşlem</th></tr></thead><tbody>
+<tr><td>İmza, imzalayan ve bayi yetkisi</td><td><span class="badge ok">Örnekte doğrulandı</span></td><td>Teyit formu incelenebilir</td></tr>
+<tr><td>2025 dönen varlıklar</td><td><span class="badge ok">GİB ekiyle eşleşti</span></td><td>12.000.000 TL Finans onayına hazır</td></tr>
+<tr><td>30.09.2026 stoklar</td><td><span class="badge warn">200.000 TL fark</span></td><td>Düzeltme iste · Bu dönemin stok girdisini beklet</td></tr>
+</tbody></table></div>
+<p class="note">Finans onayladığında SAP’ye tutar, VKN/BP, dönem ve teyit formu referansı aktarılır. Düzeltilen belge yeni teyit formuna bağlanır.</p>
+</section>
+<dialog id="form-dialog">
+<form method="dialog"><button>Kapat</button></form>
+<h2>E-imza öncesi form önizlemesi</h2>
+<p>MT-2026-041 · Örnek Akaryakıt A.Ş. · VKN ••••••1234 · Form sürümü 1</p>
+<p>İmzalayan: Temsili SMMM · Sicil ••••<br>Dayanaklar: 2025 onaylı bilanço eki A-01 ve 30.09.2026 kapanış mizanı/düzeltmeler B-02.</p>
+<div id="preview-table"></div>
+<p class="note">Stok farkı: 200.000 TL. Düzeltilmiş bilanço istenecek.</p>
+<p>Belirtilen kalemleri kaynaklarla karşılaştırdım ve sonuçları kaydettim.</p>
+<small>Örnek önizleme · E-imza işlemi bu prototipte simüle edilmemektedir.</small>
+</dialog>
+</main>
+<script>
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function selectTab(selected) {
+  tabs.forEach(tab => {
+    const active = tab === selected;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+  });
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('keydown', event => {
+    const offsets = {ArrowLeft: -1, ArrowRight: 1};
+    if (!(event.key in offsets)) return;
+    const next = tabs[(index + offsets[event.key] + tabs.length) % tabs.length];
+    event.preventDefault();
+    selectTab(next);
+    next.focus();
+  });
+});
+const dialog = document.getElementById('form-dialog');
+document.getElementById('preview-table').append(document.getElementById('amounts').firstElementChild.cloneNode(true));
+document.getElementById('preview').addEventListener('click', () => dialog.showModal());
+</script>
+</html>
